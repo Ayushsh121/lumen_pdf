@@ -1,3 +1,9 @@
+## 0.1.2
+
+- Allows pdfrx 3 (used on Flutter 3.50 and newer). Page spacing is now the standard 8.
+- Silences the `material.dart` deprecation notice.
+- Fixed: the search field now gets focus after you have touched the page.
+
 ## 0.1.1
 
 - Fixed: Back during a search now closes the search instead of leaving the viewer.

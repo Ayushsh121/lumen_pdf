@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart';
+// Kept so apps that still use Flutter's own material library can pass their
+// ThemeData. package:material_ui has separate types.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:pdfrx/pdfrx.dart';
@@ -151,6 +154,7 @@ class _LumenPdfState extends State<LumenPdf> {
   late PdfViewerController _controller;
   PdfTextSearcher? _searcher;
   final _query = TextEditingController();
+  final _queryFocus = FocusNode();
 
   LoadedPdf? _pdf;
   Object? _error;
@@ -201,6 +205,7 @@ class _LumenPdfState extends State<LumenPdf> {
     _generation++;
     _disposeSearcher();
     _query.dispose();
+    _queryFocus.dispose();
     super.dispose();
   }
 
@@ -388,6 +393,14 @@ class _LumenPdfState extends State<LumenPdf> {
     _controller.currentZoom * factor,
   );
 
+  void _openSearch() {
+    setState(() => _searching = true);
+    // The page view may hold focus, which autofocus would not take over.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _searching) _queryFocus.requestFocus();
+    });
+  }
+
   void _closeSearch() {
     _searcher?.resetTextSearch();
     _query.clear();
@@ -415,7 +428,7 @@ class _LumenPdfState extends State<LumenPdf> {
         titleSpacing: 0,
         title: TextField(
           controller: _query,
-          autofocus: true,
+          focusNode: _queryFocus,
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: _s.searchHint,
@@ -449,7 +462,7 @@ class _LumenPdfState extends State<LumenPdf> {
           IconButton(
             tooltip: _s.search,
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => setState(() => _searching = true),
+            onPressed: _openSearch,
           ),
         if (widget.onShare != null && _pdf != null)
           IconButton(
@@ -522,7 +535,6 @@ class _LumenPdfState extends State<LumenPdf> {
       initialPageNumber: widget.initialPage,
       passwordProvider: _askPassword,
       params: PdfViewerParams(
-        margin: 12,
         // The night filter inverts the background too, so pre-invert it.
         backgroundColor: _night ? const Color(0xFFE6E6E6) : background,
         textSelectionParams: PdfTextSelectionParams(

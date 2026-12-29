@@ -89,4 +89,4 @@ On the web, local files are not available and the server must allow your origin
 ## Limits
 
 The whole document is downloaded before it is shown, so very large files take
-memory and time. Rendering is by [pdfrx](https://pub.dev/packages/pdfrx) 2.x.
+memory and time. Rendering is by [pdfrx](https://pub.dev/packages/pdfrx): 3.x on Flutter 3.50 and newer, 2.x on older versions.
