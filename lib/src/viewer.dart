@@ -573,7 +573,7 @@ class _LumenPdfState extends State<LumenPdf> {
     } else {
       body = _viewer(context);
     }
-    return Scaffold(
+    final scaffold = Scaffold(
       appBar: widget.showAppBar || _searching ? _appBar(context) : null,
       body: Stack(
         children: [
@@ -601,6 +601,14 @@ class _LumenPdfState extends State<LumenPdf> {
             ),
         ],
       ),
+    );
+    // Back closes the search first, then leaves the viewer.
+    return PopScope(
+      canPop: !_searching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _closeSearch();
+      },
+      child: scaffold,
     );
   }
 }

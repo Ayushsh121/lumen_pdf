@@ -1,6 +1,6 @@
 name: lumen_pdf
 description: "PDF viewer for any source: URL, file, asset, bytes, base64 or API response. Search, thumbnails, night mode and caching built in."
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/Ayushsh121/lumen_pdf
 issue_tracker: https://github.com/Ayushsh121/lumen_pdf/issues
 topics:
